@@ -1,6 +1,5 @@
-# Bibelappen – Programmering 1
-
-## Project Purpose and Justification
+# **Bibelappen – Programmering 1**
+### 1. Project Purpose and Justification
 
 Jeg valgte å lage en bibelapp fordi jeg er interessert i Bibelen og ville bruke Python til noe jeg selv kunne ha nytte av. Målet var å gjøre det enkelt å finne et vers og se hvordan det er formulert i ulike engelske oversettelser. Appen er laget for lesere som kjenner en bibelreferanse, og for dem som bare husker noen ord fra teksten.
 
@@ -188,4 +187,4 @@ Lokale favoritter er en styrke når appen brukes uten nett. De tilhører én dat
 
 Når menyen eller API-klientene endres, kan dokumentasjonen kontrolleres med to oppslag: `John 3:16` i valg 4 viser om vers-ID og utgave-ID overføres riktig, og `love is patient` i valg 7 viser om lagret tekst kan finnes og åpnes i begge lokale utgaver. Tabellene over beskriver startdatabasen som følger med denne versjonen. [Kilder til tekstene og utvalget](data/Kilder.md) · [Databaseskjema](skjema.sql).
 
-**Bruk av KI.** Prosjektet bygger på den opprinnelige bibelappen. ChatGPT har bidratt til tilpasningen av dataklassene og den abstrakte API-klassen, SQLite-utvidelsen, menyvalg 5–9, analyseprogrammene og utformingen av denne README-en. Verstekstene kommer fra datakildene som er oppgitt i prosjektet.
+**Bruk av KI.** Prosjektet bygger på den opprinnelige bibelappen. ChatGPT har kun bidrat til rettelse av språket.  

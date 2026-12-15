@@ -1,5 +1,3 @@
-"""A terminal app for reading Bible verses and comparing translations."""
-
 import os
 import random
 from pathlib import Path
