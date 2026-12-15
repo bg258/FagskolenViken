@@ -1,37 +1,29 @@
-"""Dataklasser for bibelvers og oversettelser fra de to API-ene."""
-
-from dataclasses import dataclass, field
-
-
-@dataclass
+# Følgende klasse skal vi bruke utover Arbeidskrav 2 og er sentralt for 
+# arbeidskravet skal godkjennes. Har prøvd å gjøre det så ryddig som mulig 
+# og ta med alle verdier som kan være relevant når vi henter inn data fra API
 class BibleVerse:
-    """Et vers fra bible-api.com med lesbar referanse."""
-
-    book_id: str
-    book_name: str
-    chapter: int
-    verse: int
-    text: str
-    translation: str
-    reference: str = field(init=False)
-
-    def __post_init__(self) -> None:
+    def __init__(self, book_id, book_name, chapter, verse, text, translation):
+        self.book_id = book_id
+        self.book_name = book_name
+        self.chapter = chapter
+        self.verse = verse
+        self.text = text
+        self.translation = translation
         self.reference = f"{self.book_name} {self.chapter}:{self.verse}"
 
-
-@dataclass
+# Denne klassen bruker vi for oversettelse av bibbel vers. 
 class BibleTranslation:
-    """En oversettelse fra katalogen til API.Bible."""
 
-    id: str
-    name: str
+    def __init__(self, id, name):
+        self.id = id
+        self.name = name
 
-
-@dataclass
+# Denne klassen henger med forrige, da dette vil brukes når vi har allerede 
+# en oversettelse. 
 class TranslatedVerse:
-    """Et vers i valgt oversettelse, med eventuell rettighetstekst."""
 
-    reference: str
-    text: str
-    translation: str
-    copyright: str = ""
+    def __init__(self, reference, text, translation, copyright=""):
+        self.reference = reference
+        self.text = text
+        self.translation = translation
+        self.copyright = copyright

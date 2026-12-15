@@ -7,7 +7,7 @@ class ApiBase(ABC):
         self.params = {} if params is None else params
         self.headers = {} if headers is None else headers
 
-    def getrequest(self) -> dict:
+    def get_request(self) -> dict:
         # Vi henter JSON respons og hver sub-klasse vil da omgjøre til det relevante data klasse.""
         response = requests.get( self.url, params=self.params, headers=self.headers, timeout=15,)
         response.raise_for_status()
@@ -21,17 +21,11 @@ class ApiBase(ABC):
             raise ValueError("API-en returnerte en ugyldig format som ikke kan leses av programmet.")
         return data
 
-    def get_request(self) -> dict:
-        """Behold navnet som brukes av de opprinnelige API-klientene."""
-        return self.getrequest()
-
+    # abstrakt metode som tvinger alle klasser å ha følgende metode. 
+    # Vi vil gjerne returne resultatene vi får inn som en liste med data objekter. 
     @abstractmethod
-    def getresults(self) -> list:
-        """Les API-svaret og returner objekter for denne tjenesten."""
-
     def get_results(self) -> list:
-        """Bruk den konkrete API-klientens implementasjon."""
-        return self.getresults()
+        pass
 
     # følgende metode gjør det samme som den som ligger ovenfor, 
     # men kun returnerer en enkelt data objekt. vi kan også 

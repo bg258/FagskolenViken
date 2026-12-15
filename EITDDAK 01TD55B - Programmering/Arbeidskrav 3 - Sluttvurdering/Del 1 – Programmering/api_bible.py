@@ -20,7 +20,7 @@ class BibleCatalogApi(ApiBase):
         super().__init__(url, params=params, headers=headers)
 
     # Henter en liste med tilgjengelige engelske bibeloversettelser.
-    def getresults(self):
+    def get_results(self):
         data = self.get_request()
         records = data.get("data")
 
@@ -135,7 +135,7 @@ class BibleVerseApi(ApiBase):
         return translated_verse
 
     # Returnerer en liste som inneholder ett vers.
-    def getresults(self):
+    def get_results(self):
         translated_verse = self.get_result()
 
         verses = []

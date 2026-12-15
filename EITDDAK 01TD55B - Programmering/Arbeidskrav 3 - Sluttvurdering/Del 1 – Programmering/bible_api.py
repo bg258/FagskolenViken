@@ -16,7 +16,7 @@ class BibleApi(ApiBase):
 
         super().__init__(url, params=params)
 
-    def getresults(self):
+    def get_results(self):
         data = self.get_request()
 
         if data.get("error"):
